@@ -3,12 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chokchai Life Insurance</title>
+  <title>โชคชัย เมธาพิพัฒนกุล – ตัวแทนประกันชีวิต AIA & ผู้แนะนำการลงทุนตราสารซับซ้อน</title>
 
-  <!-- Font & Tailwind -->
+  <!-- SEO & Open Graph (สำหรับแชร์ลง LINE / Facebook แล้วมีรูปและข้อความสวยๆ) -->
+  <meta name="description" content="โชคชัย เมธาพิพัฒนกุล ตัวแทนประกันชีวิต AIA (ใบอนุญาต 6201046634) และผู้แนะนำการลงทุนตราสารซับซ้อนประเภทที่ 2 (ใบอนุญาต 110574) ให้คำปรึกษาวางแผนประกันชีวิต สุขภาพ และการลงทุนเพื่ออนาคตที่มั่นคง" />
+  <meta property="og:title" content="โชคชัย เมธาพิพัฒนกุล – ตัวแทนประกันชีวิต AIA & IC Complex 2" />
+  <meta property="og:description" content="ช่วยวางแผนคุ้มครองชีวิต สุขภาพ และการเงินการลงทุน ให้คุณและครอบครัวมีความมั่นคงและอุ่นใจ" />
+  <meta property="og:image" content="https://mrchokchai.github.io/profile.jpg" />
+  <meta property="og:url" content="https://mrchokchai.github.io/" />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts: Prompt สำหรับภาษาไทย และ Inter สำหรับภาษาอังกฤษ -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -16,182 +25,272 @@
         extend: {
           colors: {
             primary: '#1173d4',
-            secondary: '#f4f7fb',
-            dark: '#0a2540'
+            primaryHover: '#0d5eb0',
+            secondary: '#f8fafc',
+            dark: '#0f172a',
+            aiaRed: '#D31124'
           },
-          fontFamily: { display: ['Inter', 'sans-serif'] }
+          fontFamily: {
+            sans: ['Prompt', 'Inter', 'sans-serif']
+          }
         }
       }
     }
   </script>
 
   <style>
-    /* small utilities & animations */
-    .text-drop { text-shadow: 0 6px 18px rgba(0,0,0,0.35); }
-    @keyframes fadeUp { from { opacity:0; transform:translateY(16px);} to { opacity:1; transform:translateY(0);} }
-    .animate-fade-up { animation: fadeUp .6s ease-out; }
-    @keyframes slowBounce { 0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);} }
-    .animate-bounce-slow { animation: slowBounce 2.6s infinite; }
+    html { scroll-behavior: smooth; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-up { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .animate-float { animation: float 3s ease-in-out infinite; }
   </style>
 </head>
-<body class="font-display bg-secondary text-dark">
+<body class="font-sans bg-secondary text-dark">
 
   <!-- Header -->
-  <header class="bg-white shadow sticky top-0 z-30">
+  <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-slate-100">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <!-- ถ้าจะวางโลโก้ ให้ใส่ <img src="..." class="h-8" /> แทนข้อความ -->
-        <span class="text-lg font-bold text-primary">Chokchai – ตัวแทนประกันชีวิต AIA</span>
+        <div class="w-9 h-9 rounded-full bg-aiaRed flex items-center justify-center text-white font-bold text-xs tracking-tighter shrink-0">AIA</div>
+        <span class="text-base md:text-lg font-bold text-dark leading-tight">
+          Chokchai <span class="text-primary font-normal text-xs md:text-sm block md:inline md:ml-1">— ตัวแทนประกันชีวิต AIA & ผู้แนะนำการลงทุน</span>
+        </span>
       </div>
-      <nav class="hidden md:flex gap-6 text-gray-700">
-        <a href="#about" class="hover:text-primary">About</a>
-        <a href="#services" class="hover:text-primary">Services</a>
-        <a href="#contact" class="hover:text-primary">Contact</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#about" class="hover:text-primary transition">เกี่ยวกับผม</a>
+        <a href="#services" class="hover:text-primary transition">แผนประกัน & บริการ</a>
+        <a href="#testimonials" class="hover:text-primary transition">ความประทับใจ</a>
+        <a href="#contact" class="hover:text-primary transition">ติดต่อขอคำปรึกษา</a>
+        <a href="tel:0924463519" class="bg-slate-100 hover:bg-slate-200 text-dark px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 transition">
+          📞 092-446-3519
+        </a>
       </nav>
     </div>
   </header>
 
-  <!-- Top Hero (Representative) -->
-  <section class="relative bg-cover bg-center h-[70vh]" style="background-image: url('https://images.unsplash.com/photo-1551836022-4c4c79ecde51?auto=format&fit=crop&w=1500&q=80');">
-    <div class="absolute inset-0 bg-black/50"></div>
-    <div class="relative z-10 max-w-4xl mx-auto h-full flex flex-col justify-center px-6 text-white animate-fade-up">
-      <h1 class="text-4xl md:text-5xl font-extrabold mb-3 text-drop">ตัวแทนประกันชีวิต AIA</h1>
-      <p class="max-w-2xl text-lg md:text-xl mb-6">ผมเป็นตัวแทนประกันชีวิตจาก AIA พร้อมช่วยวางแผนคุ้มครองชีวิตและการเงิน ให้คุณและครอบครัวมีความมั่นคงและความอุ่นใจ</p>
-      <a href="#contact" class="inline-block bg-white text-primary font-semibold py-3 px-6 rounded-lg shadow">ขอคำปรึกษา</a>
-    </div>
-  </section>
+  <!-- Hero Section with Real Photo & Licenses -->
+  <section class="relative bg-gradient-to-br from-white via-slate-50 to-blue-50/50 py-12 md:py-20 overflow-hidden border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-12 gap-10 items-center">
+      
+      <!-- ข้อความด้านซ้าย -->
+      <div class="md:col-span-7 space-y-5 animate-fade-up">
+        <div class="flex flex-wrap gap-2">
+          <div class="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 text-primary px-3 py-1.5 rounded-full text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+            ตัวแทนประกันชีวิต AIA (ใบอนุญาต 6201046634)
+          </div>
+          <div class="inline-flex items-center gap-2 bg-slate-100 border border-slate-200 text-slate-700 px-3 py-1.5 rounded-full text-xs font-semibold">
+            ผู้แนะนำการลงทุนตราสารซับซ้อน ประเภทที่ 2 (110574)
+          </div>
+        </div>
+        
+        <h1 class="text-4xl md:text-5xl font-extrabold text-dark leading-tight">
+          โชคชัย เมธาพิพัฒนกุล
+          <span class="block text-2xl md:text-3xl text-primary font-medium mt-2">
+            วางแผนคุ้มครองชีวิต สุขภาพ และการลงทุน เพื่อคนสำคัญของคุณ
+          </span>
+        </h1>
 
-  <!-- Grand Quote (แบบ B) -->
-  <section class="relative bg-gradient-to-br from-primary to-blue-700 text-white text-center py-24 px-6 overflow-hidden">
-    <!-- decorative faint circles -->
-    <div aria-hidden="true" class="absolute -right-32 -top-32 w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
-    <div class="relative z-10 max-w-3xl mx-auto animate-fade-up">
-      <h2 class="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">คุณรู้หรือไม่… สิ่งที่สำคัญที่สุดในชีวิตคืออะไร?</h2>
+        <blockquote class="border-l-4 border-primary pl-4 py-1 text-slate-600 italic text-lg leading-relaxed">
+          “เพราะตราบใดที่ลมหายใจยังอยู่... เรายังมีเวลาดูแลและปกป้องสิ่งสำคัญที่สุด”
+        </blockquote>
 
-      <!-- glow divider -->
-      <div class="w-28 h-1 bg-white/90 mx-auto rounded-full mb-6 shadow-[0_6px_25px_rgba(255,255,255,0.12)]"></div>
+        <p class="text-slate-600 text-base md:text-lg leading-relaxed max-w-xl">
+          ยินดีให้คำปรึกษาด้านประกันสุขภาพ ประกันโรคร้ายแรง ทุนประกันคุ้มครองชีวิต การออมเพื่อวัยเกษียณ และการวางแผนการลงทุนอย่างรอบด้าน เพื่อออกแบบแผนที่เหมาะสมกับเป้าหมายและงบประมาณของคุณอย่างแท้จริง
+        </p>
 
-      <p class="text-3xl md:text-4xl font-black mb-4 drop-shadow-lg">“ลมหายใจ”</p>
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <a href="#contact" class="inline-flex items-center justify-center bg-primary hover:bg-primaryHover text-white font-semibold py-3.5 px-8 rounded-xl shadow-lg shadow-blue-500/20 transition transform hover:-translate-y-0.5">
+            ขอรับคำปรึกษาฟรี
+          </a>
+          <a href="https://line.me/ti/p/~0924463519" target="_blank" class="inline-flex items-center justify-center bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3.5 px-6 rounded-xl shadow-lg shadow-emerald-500/10 transition transform hover:-translate-y-0.5 gap-2">
+            💬 แชทผ่าน LINE
+          </a>
+        </div>
 
-      <p class="max-w-2xl mx-auto text-lg md:text-xl opacity-95 leading-relaxed mb-8">
-        เพราะตราบใดที่ลมหายใจยังอยู่ เรายังมีเวลาให้คนที่รัก วางแผนอนาคต และปกป้องสิ่งที่สำคัญที่สุด
-      </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-slate-200/60 text-xs font-medium text-slate-500">
+          <div class="flex items-center gap-1.5">✅ ปรึกษาฟรี ไม่มีค่าใช้จ่าย</div>
+          <div class="flex items-center gap-1.5">✅ ออกแบบแผนเฉพาะบุคคล</div>
+          <div class="flex items-center gap-1.5">✅ ดูแลรวดเร็ว ตลอดอายุสัญญา</div>
+        </div>
+      </div>
 
-      <a href="#contact" class="inline-block bg-white text-primary font-semibold py-3 px-8 rounded-lg shadow-lg">ขอคำปรึกษาเพื่อปกป้องลมหายใจของคุณ</a>
+      <!-- รูปภาพจริงด้านขวา -->
+      <div class="md:col-span-5 relative flex justify-center animate-fade-up" style="animation-delay: 0.2s">
+        <div class="absolute -inset-1 bg-gradient-to-tr from-primary to-blue-400 rounded-2xl blur-xl opacity-15"></div>
+        <div class="relative bg-white p-3 rounded-2xl shadow-xl border border-slate-100 max-w-sm w-full overflow-hidden">
+          <img src="profile.jpg" alt="โชคชัย เมธาพิพัฒนกุล ตัวแทนประกันชีวิต AIA" class="w-full h-auto object-cover rounded-xl bg-slate-50" />
+          <div class="absolute bottom-5 left-5 right-5 bg-white/95 backdrop-blur-md p-4 rounded-xl border border-slate-100 shadow-lg">
+            <h3 class="font-bold text-dark text-base">โชคชัย เมธาพิพัฒนกุล</h3>
+            <p class="text-xs text-primary font-medium mt-0.5">ตัวแทนประกันชีวิต AIA | เลขที่ 6201046634</p>
+            <p class="text-[11px] text-slate-600 mt-0.5">ผู้แนะนำการลงทุนตราสารซับซ้อน ประเภทที่ 2 | เลขที่ 110574</p>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
   <!-- About -->
-  <section id="about" class="py-16 bg-gray-50">
-    <div class="max-w-5xl mx-auto px-6 text-center">
-      <h3 class="text-3xl font-bold text-primary mb-4">เกี่ยวกับผม</h3>
-      <p class="text-gray-700 text-lg leading-relaxed">
-        สวัสดีครับ ผม <strong>โชคชัย เมธาพิพัฒนกุล</strong> ตัวแทนประกันชีวิตจาก <strong>AIA</strong><br>
-        ให้คำปรึกษาด้านการวางแผนการเงินและการคุ้มครองชีวิต ด้วยความจริงใจและเข้าใจลูกค้าเป็นรายบุคคล
+  <section id="about" class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="text-3xl font-bold text-dark mb-4">เกี่ยวกับผม</h2>
+      <div class="w-16 h-1 bg-primary mx-auto rounded-full mb-6"></div>
+      <p class="text-slate-600 text-lg leading-relaxed max-w-2xl mx-auto">
+        สวัสดีครับผม <strong>โชคชัย เมธาพิพัฒนกุล</strong> ตัวแทนประกันชีวิตจาก <strong>AIA</strong><br>
+        ผมเชื่อว่าประกันและการวางแผนการเงินไม่ใช่ค่าใช้จ่าย แต่คือความรักและความรับผิดชอบต่อคนที่อยู่ข้างหลัง ผมเน้นการอธิบายที่เข้าใจง่าย ตรงไปตรงมา เพื่อให้คุณได้แผนที่คุ้มค่าและตอบโจทย์ชีวิตจริงที่สุดครับ
       </p>
+
+      <!-- กล่องแสดงใบอนุญาต -->
+      <div class="mt-8 grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto text-left">
+        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4 flex items-start gap-3">
+          <div class="w-10 h-10 rounded-lg bg-blue-100 text-primary flex items-center justify-center shrink-0 font-bold text-sm">คปภ.</div>
+          <div>
+            <p class="text-xs text-slate-500">ใบอนุญาตตัวแทนประกันชีวิต</p>
+            <p class="text-base font-bold text-dark">6201046634</p>
+          </div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4 flex items-start gap-3">
+          <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 font-bold text-xs">IC2</div>
+          <div>
+            <p class="text-xs text-slate-500">ผู้แนะนำการลงทุนตราสารซับซ้อน ประเภทที่ 2</p>
+            <p class="text-base font-bold text-dark">110574</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Services -->
-  <section id="services" class="py-16 bg-white">
+  <section id="services" class="py-16 bg-slate-50 border-y border-slate-100">
     <div class="max-w-6xl mx-auto px-6 text-center">
-      <h3 class="text-3xl font-bold text-primary mb-10">บริการของผม</h3>
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="p-6 bg-gray-50 rounded-lg shadow hover:shadow-md transition">
-          <h4 class="text-xl font-semibold text-primary mb-2">ประกันชีวิต</h4>
-          <p class="text-gray-600">วางแผนความคุ้มครองเพื่ออนาคตของครอบครัว</p>
+      <h2 class="text-3xl font-bold text-dark mb-2">บริการวางแผนประกันภัยและการเงิน</h2>
+      <p class="text-slate-500 mb-10 text-sm md:text-base">ครอบคลุมทั้งการคุ้มครองความเสี่ยงและการสร้างความมั่งคั่ง</p>
+      <div class="grid md:grid-cols-3 gap-6">
+        
+        <div class="p-8 bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition text-left space-y-4">
+          <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-primary text-2xl">❤️</div>
+          <h3 class="text-xl font-bold text-dark">ประกันชีวิต & มรดก</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">สร้างหลักประกันที่มั่นคงเพื่อครอบครัว ทุนประกันสูงเพื่อรองรับอนาคตของคนที่คุณรักในวันที่เกิดเหตุไม่คาดฝัน</p>
         </div>
-        <div class="p-6 bg-gray-50 rounded-lg shadow hover:shadow-md transition">
-          <h4 class="text-xl font-semibold text-primary mb-2">ประกันสุขภาพ</h4>
-          <p class="text-gray-600">คุ้มครองค่ารักษาพยาบาล ไม่ให้เป็นภาระทางการเงิน</p>
+
+        <div class="p-8 bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition text-left space-y-4">
+          <div class="w-12 h-12 rounded-xl bg-rose-50 flex items-center justify-center text-rose-500 text-2xl">🏥</div>
+          <h3 class="text-xl font-bold text-dark">ประกันสุขภาพ & โรคร้ายแรง</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">คุ้มครองค่ารักษาพยาบาลแบบเหมาจ่าย เข้าถึงการรักษาที่ดีที่สุดโดยไม่ต้องกังวลเรื่องค่าใช้จ่ายส่วนเกิน</p>
         </div>
-        <div class="p-6 bg-gray-50 rounded-lg shadow hover:shadow-md transition">
-          <h4 class="text-xl font-semibold text-primary mb-2">วางแผนการเงิน</h4>
-          <p class="text-gray-600">วางแผนเพื่อเป้าหมายระยะยาว เช่น เกษียณ หรือการศึกษา</p>
+
+        <div class="p-8 bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition text-left space-y-4">
+          <div class="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center text-amber-500 text-2xl">💰</div>
+          <h3 class="text-xl font-bold text-dark">วางแผนเกษียณ & การลงทุน</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">วางแผนการออมและการลงทุนระยะยาวเพื่อความมั่นคงหลังเกษียณ รวมถึงประกันควบการลงทุน (Unit Linked) และสิทธิลดหย่อนภาษี</p>
         </div>
+
       </div>
     </div>
   </section>
 
   <!-- Testimonials -->
-  <section id="testimonials" class="py-16 bg-gray-50">
+  <section id="testimonials" class="py-16 bg-white">
     <div class="max-w-5xl mx-auto px-6 text-center">
-      <h3 class="text-3xl font-bold text-primary mb-10">เสียงจากลูกค้าของผม</h3>
+      <h2 class="text-3xl font-bold text-dark mb-4">เสียงสะท้อนจากลูกค้า</h2>
+      <div class="w-16 h-1 bg-primary mx-auto rounded-full mb-10"></div>
       <div class="grid md:grid-cols-2 gap-8">
-        <div class="bg-white shadow rounded-lg p-6">
-          <p class="text-gray-700 italic">“คุณโชคชัยให้คำปรึกษาอย่างละเอียด เข้าใจง่าย และช่วยเลือกแผนที่เหมาะสมกับครอบครัวมากที่สุดครับ”</p>
-          <p class="mt-4 font-semibold text-primary">— คุณณัฐวุฒิ พ.</p>
+        <div class="bg-slate-50 rounded-2xl p-6 text-left border border-slate-100 shadow-sm">
+          <p class="text-slate-600 italic">“คุณโชคชัยให้คำปรึกษาอย่างละเอียด เข้าใจง่าย และช่วยเลือกแผนที่เหมาะสมกับครอบครัวมากที่สุดครับ”</p>
+          <div class="mt-4 flex items-center gap-2">
+            <span class="font-semibold text-primary">คุณณัฐวุฒิ พ.</span>
+            <span class="text-xs text-slate-400">| ลูกค้าประกันครอบครัว</span>
+          </div>
         </div>
-        <div class="bg-white shadow rounded-lg p-6">
-          <p class="text-gray-700 italic">“รู้สึกอุ่นใจที่มีตัวแทนที่ไว้ใจได้ ดูแลและตอบคำถามอย่างมืออาชีพมากค่ะ”</p>
-          <p class="mt-4 font-semibold text-primary">— คุณสุภาวดี ร.</p>
+        <div class="bg-slate-50 rounded-2xl p-6 text-left border border-slate-100 shadow-sm">
+          <p class="text-slate-600 italic">“รู้สึกอุ่นใจที่มีตัวแทนที่ไว้ใจได้ ดูแลและตอบคำถามอย่างมืออาชีพมากค่ะ”</p>
+          <div class="mt-4 flex items-center gap-2">
+            <span class="font-semibold text-primary">คุณสุภาวดี ร.</span>
+            <span class="text-xs text-slate-400">| ลูกค้าประกันสุขภาพเหมาจ่าย</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Contact (Formspree via fetch) -->
-  <section id="contact" class="py-20 bg-gray-100">
-    <div class="max-w-4xl mx-auto px-6">
-      <h3 class="text-3xl font-bold text-primary text-center mb-6">ติดต่อผม</h3>
-      <p class="text-gray-600 text-center mb-8">ต้องการคำปรึกษาหรือสอบถามข้อมูลเพิ่มเติม ฝากข้อความไว้ได้เลย ผมจะติดต่อกลับโดยเร็วที่สุด</p>
+  <!-- Contact Form -->
+  <section id="contact" class="py-16 bg-slate-50 border-t border-slate-100">
+    <div class="max-w-xl mx-auto px-6">
+      <div class="text-center space-y-3 mb-8">
+        <h2 class="text-3xl font-bold text-dark">ติดต่อขอรับคำปรึกษา</h2>
+        <p class="text-slate-500 text-sm">ฝากข้อความไว้ได้เลยครับ ผมจะติดต่อกลับให้ข้อมูลโดยเร็วที่สุด</p>
+      </div>
 
-      <form id="contact-form" class="bg-white p-8 rounded-lg shadow-lg space-y-6">
-        <input type="hidden" name="_subject" value="New contact from website">
+      <form id="contact-form" class="bg-white p-8 rounded-2xl shadow-md border border-slate-100 space-y-4">
+        <input type="hidden" name="_subject" value="ติดต่อจากเว็บไซต์ Chokchai Life Insurance">
 
         <div>
-          <label class="block text-sm font-medium text-gray-700">ชื่อของคุณ</label>
-          <input name="name" type="text" required class="mt-1 w-full border border-gray-300 rounded-lg p-3" placeholder="ชื่อ-นามสกุล">
+          <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">ชื่อ-นามสกุลของคุณ</label>
+          <input name="name" type="text" required class="w-full border border-slate-200 rounded-xl p-3 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="ระบุชื่อของคุณ">
         </div>
 
         <div>
-          <label class="block text-sm font-medium text-gray-700">อีเมล</label>
-          <input name="email" type="email" required class="mt-1 w-full border border-gray-300 rounded-lg p-3" placeholder="you@example.com">
+          <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">เบอร์โทรศัพท์ / LINE ID</label>
+          <input name="contact_info" type="text" required class="w-full border border-slate-200 rounded-xl p-3 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="เบอร์โทรศัพท์ หรือ LINE ID ที่สะดวกให้ติดต่อกลับ">
         </div>
 
         <div>
-          <label class="block text-sm font-medium text-gray-700">ข้อความ</label>
-          <textarea name="message" rows="5" required class="mt-1 w-full border border-gray-300 rounded-lg p-3" placeholder="รายละเอียดหรือคำถามของคุณ"></textarea>
+          <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">เรื่องที่สนใจ / คำถาม</label>
+          <textarea name="message" rows="4" required class="w-full border border-slate-200 rounded-xl p-3 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="เช่น สนใจประกันสุขภาพเหมาจ่าย, ประกันควบการลงทุน, หรือสอบถามงบประมาณ"></textarea>
         </div>
 
-        <button type="submit" class="w-full bg-primary hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition">ส่งข้อความ</button>
+        <button type="submit" class="w-full bg-primary hover:bg-primaryHover text-white font-semibold py-3.5 rounded-xl transition shadow-lg shadow-blue-500/10">
+          ส่งข้อมูลให้คุณโชคชัย
+        </button>
 
-        <p id="contact-status" class="text-center text-sm mt-2"></p>
+        <p id="contact-status" class="text-center text-xs mt-2 font-medium"></p>
       </form>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-gray-800 text-white text-center p-6">
-    <p>&copy; 2025 Chokchai Life Insurance. All rights reserved.</p>
-    <p class="mt-2 text-sm">ตัวแทนประกันชีวิต AIA | โทร <a href="tel:0924463519" class="underline">092-446-3519</a> | LINE: <a href="https://line.me/ti/p/~0924463519" class="underline" target="_blank">@0924463519</a></p>
+  <footer class="bg-slate-900 text-slate-300 py-12 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left space-y-1">
+        <p class="font-bold text-white text-base">โชคชัย เมธาพิพัฒนกุล</p>
+        <p class="text-sm text-slate-400">ตัวแทนประกันชีวิต AIA ประเทศไทย (ใบอนุญาตเลขที่ 6201046634)</p>
+        <p class="text-xs text-slate-400">ผู้แนะนำการลงทุนตราสารซับซ้อน ประเภทที่ 2 (ใบอนุญาตเลขที่ 110574)</p>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center gap-4 text-sm text-slate-400">
+        <a href="tel:0924463519" class="hover:text-white underline">โทร: 092-446-3519</a>
+        <span class="hidden sm:inline">•</span>
+        <a href="https://line.me/ti/p/~0924463519" target="_blank" class="hover:text-white underline">LINE: @0924463519</a>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto border-t border-slate-800 mt-8 pt-6 text-center text-xs text-slate-500">
+      © 2026 Chokchai Life Insurance. AIA Thailand Agent. All rights reserved.
+    </div>
   </footer>
 
-  <!-- Floating Buttons -->
-  <div class="fixed bottom-6 right-6 flex flex-col space-y-3 z-50 animate-fade-up">
-    <a href="https://line.me/ti/p/~0924463519" target="_blank" title="แชทผ่าน LINE"
-       class="bg-green-500 hover:bg-green-600 text-white rounded-full p-4 shadow-lg transition transform hover:scale-110 animate-bounce-slow">
-      <!-- ใช้ emoji หรือแทนด้วย <img> ได้ -->
-      💬
+  <!-- Floating Quick Actions -->
+  <div class="fixed bottom-6 right-6 flex flex-col space-y-3 z-50">
+    <a href="https://line.me/ti/p/~0924463519" target="_blank" title="คุยทาง LINE"
+       class="bg-emerald-500 hover:bg-emerald-600 text-white rounded-full p-4 shadow-xl transition transform hover:scale-110 flex items-center justify-center animate-float">
+      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M21.1 9.5c0-4.1-4.1-7.5-9.1-7.5S2.9 5.4 2.9 9.5c0 3.7 3.2 6.8 7.6 7.4.3.1.7.3.8.7l.2 1.3c.1.4-.2.9-.6 1.1-.3.1-.7.1-.9 0L8 19.3c-.3-.2-.7-.1-1 .2-.3.3-.2.8.2 1.1l2.5 1.7c.6.4 1.4.3 2-.2l.6-.5c.3-.3.7-.4 1.1-.3 4.2.3 7.7-2.9 7.7-6.8l21.1 9.5z" /></svg>
     </a>
-
-    <a href="tel:0924463519" title="โทรติดต่อ"
-       class="bg-blue-500 hover:bg-blue-600 text-white rounded-full p-4 shadow-lg transition transform hover:scale-110 animate-bounce-slow">
-      📞
+    <a href="tel:0924463519" title="โทรด่วน"
+       class="bg-primary hover:bg-primaryHover text-white rounded-full p-4 shadow-xl transition transform hover:scale-110 flex items-center justify-center">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
     </a>
   </div>
 
-  <!-- Scripts -->
+  <!-- Script สำหรับ Formspree -->
   <script>
-    // Formspree endpoint ของคุณ
     const FORM_ENDPOINT = "https://formspree.io/f/xrbonvne";
     const form = document.getElementById("contact-form");
     const status = document.getElementById("contact-status");
 
     form.addEventListener("submit", async function(e) {
       e.preventDefault();
-      status.textContent = "กำลังส่ง...";
-      status.className = "text-center text-sm mt-2 text-gray-600";
+      status.textContent = "กำลังส่งข้อมูล...";
+      status.className = "text-center text-xs mt-2 text-slate-500 font-medium";
 
       const data = new FormData(form);
       try {
@@ -202,28 +301,20 @@
         });
 
         if (res.ok) {
-          status.textContent = "✅ ส่งข้อความเรียบร้อยแล้ว! ผมจะติดต่อกลับโดยเร็วที่สุด";
-          status.className = "text-center text-sm mt-2 text-green-600";
+          status.textContent = "✅ ส่งข้อมูลเรียบร้อยแล้ว! ผมจะติดต่อกลับโดยเร็วที่สุดครับ";
+          status.className = "text-center text-xs mt-2 text-emerald-600 font-medium";
           form.reset();
         } else {
           const json = await res.json().catch(()=>null);
           status.textContent = "❌ เกิดข้อผิดพลาด: " + (json && json.error ? json.error : "กรุณาลองใหม่อีกครั้ง");
-          status.className = "text-center text-sm mt-2 text-red-600";
+          status.className = "text-center text-xs mt-2 text-rose-600 font-medium";
         }
       } catch (err) {
         status.textContent = "⚠️ เกิดปัญหาเครือข่าย โปรดลองอีกครั้ง";
-        status.className = "text-center text-sm mt-2 text-red-600";
+        status.className = "text-center text-xs mt-2 text-rose-600 font-medium";
       }
     });
   </script>
-
-  <!-- Inline animation styles (again to ensure present) -->
-  <style>
-    @keyframes fadeUp { from { opacity:0; transform:translateY(10px);} to { opacity:1; transform:translateY(0);} }
-    .animate-fade-up { animation: fadeUp .6s ease-out; }
-    @keyframes slowBounce { 0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);} }
-    .animate-bounce-slow { animation: slowBounce 2.6s infinite; }
-  </style>
 
 </body>
 </html>
